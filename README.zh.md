@@ -17,19 +17,25 @@ DeepSeek 自家模型是纯文本的，而且 harness 的每次模型请求都**
 
 ## 安装
 
-在 profile patch（`$DSH_HOME/profiles/<name>/cordis.patch.yml`）里挂载：
+GitHub 安装（推荐）：
+
+```sh
+dsh plugin --profile <profile名> add github:bcdahb0-jpg/dsh-tool-vision
+```
+
+然后在 profile patch（`$DSH_HOME/profiles/<name>/cordis.patch.yml`）里挂载：
 
 ```yaml
 - insert:
     - id: tool-vision
-      name: 'dsh-tool-vision'     # 前置：在 profile 里 pnpm add dsh-tool-vision
+      name: 'dsh-tool-vision'
       config:
         baseURL: 'https://api.openai.com/v1'
         apiKeyEnv: 'VISION_API_KEY'
         model: 'gpt-4o-mini'
 ```
 
-不装 npm 包、直接加载本地路径：
+不装包、直接加载本地路径：
 
 ```yaml
     - id: tool-vision

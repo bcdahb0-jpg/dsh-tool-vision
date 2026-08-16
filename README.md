@@ -46,19 +46,25 @@ in two ways:
 
 ## Install
 
-Mount in a profile patch (`$DSH_HOME/profiles/<name>/cordis.patch.yml`):
+Install from GitHub (recommended):
+
+```sh
+dsh plugin --profile <profile> add github:bcdahb0-jpg/dsh-tool-vision
+```
+
+Then mount it in a profile patch (`$DSH_HOME/profiles/<name>/cordis.patch.yml`):
 
 ```yaml
 - insert:
     - id: tool-vision
-      name: 'dsh-tool-vision'     # after: pnpm add dsh-tool-vision in the profile
+      name: 'dsh-tool-vision'
       config:
         baseURL: 'https://api.openai.com/v1'
         apiKeyEnv: 'VISION_API_KEY'
         model: 'gpt-4o-mini'
 ```
 
-Or load it from a local path without npm:
+Or load it from a local path without installing the package:
 
 ```yaml
     - id: tool-vision
